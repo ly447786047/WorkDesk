@@ -1,0 +1,17 @@
+{
+  "AppVersion": "1.0.0.0",
+  "Title": "西部计划工作台",
+  "Thumbnail": "man4bl0r.g12.jpg",
+  "Preview": "o2vtrfqq.wcn.gif",
+  "Desc": "到西部去，到基层去，到祖国和人民最需要的地方去！",
+  "Author": "小宇宙",
+  "License": null,
+  "Contact": "",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "--audio --system-nowplaying",
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": null,
+  "Version": 0
+}
