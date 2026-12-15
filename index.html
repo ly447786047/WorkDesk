@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>西部工作台</title>
+    <title>西部计划桌面</title>
     <link rel="icon" href="images/xibuLogo.png" type="image/png">
     <style>
         * {
@@ -28,7 +28,7 @@
         }
 
         body {
-            padding: 20px;
+            padding: 30px 50px 30px 40px;
             background-size: cover;
             background-repeat: no-repeat;
             background-position: center;
@@ -38,19 +38,78 @@
             transform: translateZ(calc(var(--bg-refresh) * 1px));
         }
 
+        /* .round-edge {
+            position: absolute;
+            top: 0;
+            left: calc(50% - 40px);
+            margin: 0 auto;
+            width: 80px;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            background: #000a;
+            color: #0000;
+            font-size: 12px;
+            text-align: center;
+            padding: 2px 8px;
+            z-index: 999;
+        }
+
+        .round-edge:hover {
+            left: calc(50% - 50px);
+            width: 100px;
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 2px 10px 5px;
+            transition: all 0.3s ease-in-out;
+            transform: translateZ(0);
+        } */
+
         .workbench {
-            width: calc(100vw - 40px);
-            height: calc(100vh - 70px);
+            width: calc(100vw - 90px);
+            height: calc(100vh - 100px);
             border-radius: 20px;
-            background: #00000000;
-            backdrop-filter: blur(3px);
-            -webkit-backdrop-filter: blur(3px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: #0000;
+            border: 1px dashed #ffffff88;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
             display: flex;
             flex-direction: column;
             position: relative;
             z-index: 10;
+
+            .content {
+                display: none;
+                /* display: grid; */
+            }
+        }
+
+        .workbench:hover {
+            border: 1px solid #fff8;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(20px);
+
+            .content {
+                display: grid;
+            }
+
+            .card-other {
+                background-color: #fff3;
+                backdrop-filter: blur(10px);
+                transition: transform 0.5s ease-in-out;
+                border: #fff6 2px solid;
+                /* 四周多层阴影，实现上下左右立体效果 */
+                box-shadow:
+                    0 4px 10px rgba(50, 50, 50, 0.5),
+                    0 -2px 10px rgba(200, 200, 200, 0.5),
+                    4px 0 10px rgba(50, 50, 50, 0.5),
+                    -4px 0 10px rgba(200, 200, 200, 0.5);
+                border-radius: 10px;
+                grid-column: 3 / 4;
+                grid-row: 4 / 5;
+                width: calc(100% - 40px);
+                height: calc(100% - 60px);
+            }
         }
 
         .weather-alert {
@@ -60,7 +119,7 @@
             width: 420px;
             padding: 18px 22px;
             border-radius: 14px;
-            backdrop-filter: blur(5px);
+            backdrop-filter: blur(3px);
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
             color: #fff;
             z-index: 9999;
@@ -113,37 +172,49 @@
 
         .header {
             width: 100%;
-            height: 100px;
-            background-image: linear-gradient(to right, #f7ff0055, #db36a455);
-            backdrop-filter: blur(20px);
+            height: 70px;
+            background-color: #fff0;
+            backdrop-filter: blur(5px);
             display: flex;
             align-items: center;
             gap: 10px;
             padding: 0 20px;
             border-radius: 20px 20px 0 0;
             border-bottom: 1px solid #ffffff88;
-            box-shadow: 0 5px 5px #ffffff88;
             position: relative;
             z-index: 100;
             overflow: visible;
         }
 
+        .header:hover {
+            background-color: #fff0;
+            box-shadow: 0 5px 5px #ffffff88;
+            background-image: linear-gradient(to right, #f7ff0055, #db36a455);
+            backdrop-filter: blur(10px);
+        }
+
         .header img.logo {
-            width: 80px;
-            height: 80px;
+            height: 45px;
             object-fit: contain;
             filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+            cursor: pointer;
         }
 
         .slogan {
             flex: 1;
-            margin-left: 20px;
-            font-size: 32px;
+            margin-left: 5px;
+            font-size: 30px;
             color: #ed2c25;
-            font-weight: bold;
-            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            /* font-weight: bold; */
+            font-family: "汉仪星宇体简";
+            /* font-family: "方正小标宋简体"; */
+            /* font-family: "方正小篆体"; */
+            /* font-family: "方正瘦金书简体"; */
+            /* font-family: "方正静蕾简体"; */
+            /* font-family: "方正藏体简体"; */
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
             letter-spacing: 1.2px;
+            cursor: pointer;
         }
 
         .logo:hover {
@@ -168,11 +239,12 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
             position: relative;
             overflow: visible;
+            cursor: pointer;
         }
 
         .weather-img {
-            width: 50px;
-            height: 50px;
+            width: 45px;
+            height: 45px;
             filter: drop-shadow(0 0 10px #ffffff88);
             cursor: pointer;
         }
@@ -182,26 +254,32 @@
             flex-direction: column;
             align-items: flex-end;
             gap: 6px;
+            cursor: pointer;
         }
 
         #dateTime {
             font-size: 24px;
+            font-family: "方正小标宋简体";
             letter-spacing: 1px;
             color: #ffffff;
             text-align: center;
             font-weight: bold;
+            cursor: pointer;
         }
 
         #weather {
-            font-size: 13px;
+            font-size: 12px;
+            font-weight: normal;
+            font-family: "方正小标宋简体";
+            cursor: pointer;
         }
 
         .forecast-pop {
             position: absolute;
             top: 100%;
             right: 0;
-            margin-top: 8px;
-            padding: 16px;
+            margin-top: 5px;
+            padding: 10px;
             background-image: linear-gradient(to right, #00c9ff, #92fe9d);
             backdrop-filter: blur(10px);
             border: 1px solid #ffffff88;
@@ -213,7 +291,8 @@
 
         .header-right:hover .forecast-pop {
             display: block;
-            margin-top: 40px;
+            margin-top: 18px;
+            margin-right: -10px;
         }
 
         .forecast-box {
@@ -239,35 +318,50 @@
 
         .content {
             flex: 1;
-            display: grid;
-            padding: 20px;
-            grid-template-columns: 20% 39% 41%;
-            grid-template-rows: 16% 34% 50%;
+            padding: 10px;
+            grid-template-columns: 25% 36% 39%;
+            grid-template-rows: 18.5% 29% 36% 16.5%;
             gap: 20px;
             z-index: 1;
             position: relative;
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
+            color: #fff8;
+            font-weight: 100;
             border-radius: 15px;
-            border: 1px solid #ffffff88;
-            color: #fff;
-            padding: 10px;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-            box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+            border: 1px dashed #ffffff88;
+            padding: 8px;
             position: relative;
             z-index: 1;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border: 1px solid #ffffff88;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            color: #fff;
+            font-weight: 100;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s ease-in-out;
+
+            .card-title {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            }
         }
 
         .card-title {
-            font-size: 20px;
-            padding-bottom: 10px;
+            font-size: 16px;
+            font-family: "汉仪星宇体简";
+            font-weight: normal;
+            padding-bottom: 5px;
             margin-bottom: 5px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
         }
+
 
         .card-desc {
             font-size: 13px;
@@ -275,52 +369,177 @@
         }
 
         .card-software {
-            background-image: linear-gradient(#f7797d66, #fbd78666, #c6ffdd66);
-            backdrop-filter: blur(5px);
+            background-color: #0000;
             grid-column: 1 / 2;
-            grid-row: 1 / 4;
-            height: calc(100% - 40px);
+            grid-row: 1 / 5;
+            height: calc(100% - 60px);
+            padding: 20px;
+
+            /* 让画布四角被圆角裁掉，贴满整块卡片的内部 */
+            overflow: hidden;
+            isolation: isolate;
+
+            border: 5px solid #000;
+            border-radius: 50px;
+            background-color: #fff2;
+            box-shadow:
+                -2px 2px 1px #ccc,
+                -2px -2px 1px #ccc,
+                2px 2px 1px #ccc,
+                2px -2px 1px #ccc;
+        }
+
+        .card-software:hover {
+            /* background-image: linear-gradient(#f7797d66, #fbd78666, #c6ffdd66); */
+            transition: transform 0.5s ease-in-out;
+            backdrop-filter: blur(50px);
+            border: 5px solid #000;
+            border-radius: 50px;
+            background-color: #fff2;
+            box-shadow:
+                -2px 2px 1px #ccc,
+                -2px -2px 1px #ccc,
+                2px 2px 1px #ccc,
+                2px -2px 1px #ccc,
+                10px 10px 20px #0006;
+        }
+
+        /* 倒计时壁纸：铺满 card-software 的内部（padding box），四边贴死黑边框 */
+        #CountDownTime {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 0;
+            /* 不吃鼠标，避免挡住底部应用图标和 home 条 */
+            pointer-events: none;
+        }
+
+        .hole-camera {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border: #000 4px solid;
+            background-color: #333;
+            color: #666;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: #fff5 0 0 2px;
+            border-radius: 10px;
+            z-index: 15;
+            display: flex;
+            justify-content: center;
+            /* 水平居中 */
+            align-items: center;
+            /* 垂直居中 */
+        }
+
+        .apps {
+            width: calc(100% - 40px);
+            height: 80px;
+            border: #eeea 2px solid;
+            border-radius: 25px;
+            background-color: #fff2;
+            backdrop-filter: blur(20px);
+            position: absolute;
+            bottom: 40px;
+            z-index: 2;
+
+            .app {
+                width: 50px;
+                height: 50px;
+                border-radius: 15px;
+                margin: 13px 10.5px;
+                border: #fff 2px solid;
+                box-shadow: 0 0 10px #fff8;
+            }
+        }
+
+        .baitiao {
+            width: 120px;
+            height: 6px;
+            border-radius: 3px;
+            background-color: #fffa;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            left: calc(50% - 60px);
+            margin: 3px auto;
+            position: absolute;
+            bottom: 3px;
+            z-index: 3;
+        }
+
+
+        .baitiao:hover {
+            transform: scale(1.05);
+            background-color: #fff;
+            box-shadow: 1px 1px 5px #fff5,
+                -1px -1px 5px #fff5;
+            transition: transform 0.5s ease-in-out;
         }
 
         .card-workall {
-            background-image: linear-gradient(#fc00ff66, #00dbde66);
-            backdrop-filter: blur(5px);
+            background-color: #0000;
             grid-column: 2 / 3;
             grid-row: 1 / 3;
         }
 
-        .card-working {
+        .card-workall:hover {
             background-image: linear-gradient(#fc00ff66, #00dbde66);
             backdrop-filter: blur(5px);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .card-working {
+            background-color: #0000;
             grid-column: 2 / 3;
-            grid-row: 3 / 4;
-            height: calc(100% - 40px);
+            grid-row: 3 / 5;
+            height: calc(100% - 60px);
+        }
+
+        .card-working:hover {
+            background-image: linear-gradient(#fc00ff66, #00dbde66);
+            backdrop-filter: blur(5px);
+            transition: transform 0.5s ease-in-out;
         }
 
         .card-hitokoto {
-            background-image: linear-gradient(to right, #00c9ff66, #92fe9d66);
-            backdrop-filter: blur(5px);
+            background-color: #0000;
             grid-column: 3 / 4;
             grid-row: 1 / 2;
             width: calc(100% - 40px);
         }
 
+        .card-hitokoto:hover {
+            background-image: linear-gradient(to right, #00c9ff66, #92fe9d66);
+            backdrop-filter: blur(5px);
+            transition: transform 0.5s ease-in-out;
+        }
+
         .hitokoto-title {
             position: relative;
             width: 100%;
-            height: 25px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 5px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
             overflow: hidden;
             margin-bottom: 5px;
+            border: #fff8 2px solid;
+            box-shadow: 0 0 4px #0008;
         }
 
         #timeTipText {
             position: absolute;
             width: 100%;
             height: 100%;
-            line-height: 25px;
-            font-size: 14px;
+            line-height: 40px;
+            font-size: 16px;
+            font-family: "方正小标宋简体";
             text-align: center;
             color: #ffffff;
             font-weight: 300;
@@ -345,31 +564,56 @@
             align-items: center;
             justify-content: center;
             color: #eee;
-            font-size: 18px;
-            font-weight: 300;
+            font-size: 22px;
+            line-height: 30px;
+            font-family: "方正静蕾简体";
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
         }
 
         .card-diary {
-            background-image: linear-gradient(#00c3ff66, #ffff1c66);
-            backdrop-filter: blur(5px);
+            background-color: #0000;
             grid-column: 3 / 4;
             grid-row: 2 / 3;
             width: calc(100% - 40px);
         }
 
-        .card-todo {
-            background-image: linear-gradient(#fc00ff66, #00dbde66);
+        .card-diary:hover {
+            background-image: linear-gradient(#00c3ff66, #ffff1c66);
             backdrop-filter: blur(5px);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .card-todo {
+            background-color: #0000;
             grid-column: 3 / 4;
             grid-row: 3 / 4;
             width: calc(100% - 40px);
-            height: calc(100% - 40px);
         }
+
+        .card-todo:hover {
+            background-image: linear-gradient(#fc00ff66, #00dbde66);
+            backdrop-filter: blur(5px);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* .card-other {
+            background-color: #6666;
+            backdrop-filter: blur(6px);
+            transition: transform 0.5s ease-in-out;
+            border-radius: 10px;
+            grid-column: 3 / 4;
+            grid-row: 4 / 5;
+            width: calc(100% - 40px);
+            height: calc(100% - 60px);
+        } */
     </style>
 </head>
 
 <body>
+    <canvas id="cursor-fx-canvas"
+        style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:99999;"></canvas>
+    <!-- <div class="round-edge" id="time"></div> -->
+
     <div class="workbench" id="mainWrap">
         <div class="weather-alert" id="alertBox">
             <div class="alert-header">
@@ -380,20 +624,29 @@
         </div>
 
         <div class="header">
+            <img class="logo" src="images/12371.png" alt="共产党员" onclick="window.open('https://www.12371.cn/','_blank')">
             <img class="logo" src="images/youthLogo.png" alt="团徽"
                 onclick="window.open('https://zhtj.youth.cn/zhtj/','_blank')">
             <img class="logo" src="images/xibuLogo.png" alt="志愿者"
                 onclick="window.open('https://west.youth.cn/home','_blank')">
+            <img class="logo" src="images/xjgbwlxylogo.png" alt="干部学院"
+                onclick="window.open('https://www.xjgbzx.cn/pc/index.html#/','_blank')">
             <span class="slogan"
-                onclick="window.open('https://xibu.youth.cn/','_blank')">到西部去，到基层去<br>到祖国和人民最需要的地方去！</span>
+                onclick="window.open('https://xibu.youth.cn/','_blank')">到西部去，到基层去，到祖国和人民最需要的地方去！</span>
+
+            <!-- <img class="logo" src="images/中国组织人事报.png" alt="中国组织人事报"
+                onclick="window.open('https://www.zuzhirenshi.com/newspaper/index','_blank')"> -->
 
             <div class="header-right">
-                <img id="weatherIcon" class="weather-img" src="images/weather/default.png" alt="天气图标">
+                <img id="weatherIcon" class="weather-img" src="images/weather/default.png" alt="天气图标"
+                    onclick="window.open('https://www.weather.com.cn/weather/101130907.shtml','_blank')">
                 <div class="weather-info-wrap">
-                    <span id="dateTime"></span>
-                    <span id="weather">正在加载天气...</span>
+                    <span id="dateTime" onclick="window.open('https://beijingshijian.net/','_blank')"></span>
+                    <span id="weather"
+                        onclick="window.open('https://www.weather.com.cn/weather/101130907.shtml','_blank')">正在加载今日天气...</span>
                 </div>
-                <div class="forecast-pop" id="forecastPop">
+                <div class="forecast-pop" id="forecastPop"
+                    onclick="window.open('https://www.weather.com.cn/weather/101130907.shtml','_blank')">
                     <div class="forecast-box" id="forecastWrap"></div>
                 </div>
             </div>
@@ -401,37 +654,59 @@
 
         <div class="content">
             <div class="card card-software">
-                <div class="card-title">💻 常用软件</div>
-                <div class="card-desc">微信、WPS、浏览器、各类办公快捷方式</div>
+                <div class="hole-camera">·</div>
+                <!-- <div class="card-title">💻 常用软件</div> -->
+                 
+                <canvas id="CountDownTime"></canvas>
+
+                <div class="apps">
+                    <img class="app app1" src="images/app/app_1.png" alt="app1"
+                        onclick="window.open('https://www.baidu.com/','_blank')">
+                    <img class="app app2" src="images/app/app_2.png" alt="app2"
+                        onclick="window.open('http://paper.people.com.cn/rmrb/index.html','_blank')">
+                    <img class="app app3" src="images/app/app_3.png" alt="app4"
+                        onclick="window.open('https://mail.qq.com/','_blank')">
+                    <img class="app app4" src="images/app/app_4.png" alt="app3"
+                        onclick="window.open('https://www.51miz.com/','_blank')">
+                </div>
+
+                <div class="baitiao"></div>
             </div>
+
             <div class="card card-workall">
-                <div class="card-title">📂 工作总文件夹</div>
-                <div class="card-desc">全部驻村、走访、政策、会议归档总目录</div>
+                <div class="card-title">🗃️ 工作汇总</div>
+                <!-- <div class="card-desc">全部驻村、走访、政策、会议归档总目录</div> -->
             </div>
             <div class="card card-working">
-                <div class="card-title">🔧 正在进行的工作</div>
-                <div class="card-desc">当下推进的入户走访、材料申报、志愿活动项目</div>
+                <div class="card-title">⌨️ 正在进行</div>
+                <!-- <div class="card-desc">当下推进的入户走访、材料申报、志愿活动项目</div> -->
             </div>
             <div class="card card-hitokoto">
                 <div class="hitokoto-title">
                     <div id="timeTipText"></div>
                     <div id="timeProgressBar"></div>
                 </div>
-                <div class="hitokoto-text" id="hitokoto">正在加载今日一言...<br>Loading...</div>
+                <div class="hitokoto-text" id="hitokoto">正在加载每日一言...<br>Loading...</div>
             </div>
             <div class="card card-diary">
-                <div class="card-title">📝 西部计划日记 & 工作总结</div>
-                <div class="card-desc">下乡随笔、月度思想汇报、基层感悟归档</div>
+                <div class="card-title">📝 工作总结</div>
+                <!-- <div class="card-desc">下乡随笔、月度思想汇报、基层感悟归档</div> -->
             </div>
             <div class="card card-todo">
-                <div class="card-title">✅ 今日待办工作</div>
-                <div class="card-desc">每日任务清单、会议安排、材料整理计划</div>
+                <div class="card-title">🔖 待办事项</div>
+                <!-- <div class="card-desc">每日任务清单、会议安排、材料整理计划</div> -->
+            </div>
+            <div class="card card-other">
             </div>
         </div>
+
+        <canvas id="spectrum-canvas"
+            style="position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 8px);border-radius:8px;pointer-events:none;"></canvas>
     </div>
 
     <script>
         const timeDom = document.getElementById('dateTime');
+        // const timeEdge = document.getElementById('time');
         const weatherDom = document.getElementById('weather');
         const weatherIcon = document.getElementById('weatherIcon');
         const forecastWrap = document.getElementById('forecastWrap');
@@ -442,7 +717,7 @@
 
         closeAlert.onclick = () => alertBox.style.display = 'none';
 
-        function getFormatTime() {
+        function getDateTime() {
             const now = new Date();
             const year = now.getFullYear();
             const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -452,8 +727,18 @@
             const s = String(now.getSeconds()).padStart(2, '0');
             return `${year}年${month}月${day}日 ${h}:${m}:${s}`;
         }
-        timeDom.textContent = getFormatTime();
-        setInterval(() => timeDom.textContent = getFormatTime(), 1000);
+        timeDom.textContent = getDateTime();
+        setInterval(() => timeDom.textContent = getDateTime(), 1000);
+
+        // function getTime() {
+        //     const now = new Date();
+        //     const h = String(now.getHours()).padStart(2, '0');
+        //     const m = String(now.getMinutes()).padStart(2, '0');
+        //     const s = String(now.getSeconds()).padStart(2, '0');
+        //     return `${h}:${m}:${s}`;
+        // }
+        // timeEdge.textContent = getTime();
+        // setInterval(() => timeEdge.textContent = getTime(), 1000);
 
         function handleWeatherIconError(img) {
             img.src = "images/weather/default.png";
@@ -502,13 +787,14 @@
                 const data = await res.json();
                 const dayData = data.day;
 
-                const weaText = dayData.wea;
-                const tempNow = dayData.tem;
-                const tempMin = dayData.tem2;
-                const tempMax = dayData.tem1;
-                const humidity = dayData.humidity;
-                const uv = dayData.uvDescription;
-                weatherDom.textContent = `${CITY_NAME}｜${weaText} ${tempMin}~${tempMax}℃ 实时${tempNow}℃ 湿度${humidity} 紫外线${uv}`;
+                const weaText = dayData.wea ?? "未知天气";
+                const tempNow = dayData.tem ?? "--";
+                const tempMin = dayData.tem2 ?? "--";
+                const tempMax = dayData.tem1 ?? "--";
+                const humidity = dayData.humidity ?? "--";
+                const uvDesc = dayData.uvDescription || "弱";
+
+                weatherDom.textContent = `${CITY_NAME}｜${weaText} ${tempMin}~${tempMax}℃ 实时：${tempNow}℃ 湿度：${humidity} 紫外线：${uvDesc}`;
 
                 const imgName = dayData.wea_img || "default";
                 weatherIcon.src = `images/weather/${imgName}.png`;
@@ -529,7 +815,7 @@
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    ColaKey: "5zmixwAgsJxYeg1784357011649l1sVn6UroB"
+                    ColaKey: "6CK63vY5u4E2T61794802932574oRrV9Ihppt"
                 })
             })
                 .then(res => res.json())
@@ -549,9 +835,10 @@
 
         let refreshCount = 0;
         function autoChangeBg() {
-            const totalImg = 10;
+            const totalImg = 50;
             const randomNum = Math.floor(Math.random() * totalImg);
             const localImg = `images/background/bg_${randomNum}.jpg`;
+            // const localImg = `images/background.png`;
             document.documentElement.style.setProperty('--bg-img', `url(${localImg})`);
             refreshCount += 1;
             document.documentElement.style.setProperty('--bg-refresh', refreshCount);
@@ -560,6 +847,7 @@
             testImg.src = localImg;
             testImg.onerror = () => {
                 document.documentElement.style.setProperty('--bg-img', "url('images/bg.jpg')");
+                // document.documentElement.style.setProperty('--bg-img', "url('background.png')");
             };
         }
         const timeTipText = document.getElementById('timeTipText');
@@ -661,7 +949,229 @@
 
         setInterval(fetchZepuWeather, 60000);
         setInterval(getHitokoto, 60000);
+
+
+
+        (function () {
+            const c = document.getElementById('cursor-fx-canvas');
+            const x = c.getContext('2d');
+            let ps = [], mx = -100, my = -100, inC = false, lm = 0;
+            const MAX = 800, colors = ["#ff6b6b", "#ffd93d", "#6bcb77", "#4d96ff", "#ff6b9d", "#c44dff", "#00d2ff", "#ff9a3c", "#00e676", "#ff4081"];
+            const CFG = {count: 5, sMin: 10, sMax: 20, spd: 1, life: 120, grav: 0.1, spread: 360, shape: 'star'};
+            function rz() {c.width = innerWidth; c.height = innerHeight;}
+            rz(); window.addEventListener('resize', rz);
+            function sp(x, y, n) {for (let i = 0; i < n; i++) {if (ps.length >= MAX) break; const a = (Math.random() * CFG.spread * Math.PI / 180) - (CFG.spread < 360 ? CFG.spread / 2 * Math.PI / 180 : 0) - Math.PI / 2; const s = (.5 + Math.random() * 2.5) * CFG.spd; const sz = CFG.sMin + Math.random() * (CFG.sMax - CFG.sMin); const l = CFG.life + Math.floor(Math.random() * CFG.life * .6); ps.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, size: sz, life: l, maxL: l, color: colors[Math.floor(Math.random() * colors.length)], shape: CFG.shape, rot: Math.random() * Math.PI * 2, rS: (Math.random() - .5) * .15});} }
+            function up() {for (let i = ps.length - 1; i >= 0; i--) {const p = ps[i]; p.x += p.vx; p.y += p.vy; p.vy += CFG.grav; p.life--; p.rot += p.rS; if (p.life <= 0) ps.splice(i, 1);} }
+            function dr() {x.clearRect(0, 0, c.width, c.height); for (const p of ps) {const a = Math.max(0, p.life / p.maxL); const sc = .4 + a * .6; const sz = p.size * sc; x.save(); x.globalAlpha = a; x.fillStyle = p.color; x.shadowColor = p.color; x.shadowBlur = sz * 1.5; x.translate(p.x, p.y); x.rotate(p.rot); switch (p.shape) {case 'circle': x.beginPath(); x.arc(0, 0, sz / 2, 0, Math.PI * 2); x.fill(); break; case 'square': x.fillRect(-sz / 2, -sz / 2, sz, sz); break; case 'star': !function (cx, cy, oR, iR, pts) {x.beginPath(); for (let i = 0; i < pts * 2; i++) {const r = i % 2 === 0 ? oR : iR; const ag = (i * Math.PI) / pts - Math.PI / 2; const px = cx + Math.cos(ag) * r; const py = cy + Math.sin(ag) * r; i === 0 ? x.moveTo(px, py) : x.lineTo(px, py);} x.closePath(); x.fill();}(0, 0, sz / 2, sz / 4, 5); break; case 'diamond': x.beginPath(); x.moveTo(0, -sz / 2); x.lineTo(sz / 2, 0); x.lineTo(0, sz / 2); x.lineTo(-sz / 2, 0); x.closePath(); x.fill(); break; default: x.beginPath(); x.arc(0, 0, sz / 2, 0, Math.PI * 2); x.fill();}x.restore();} }
+            function loop(t) {if (inC && t - lm < 80) sp(mx, my, CFG.count); up(); dr(); requestAnimationFrame(loop);}
+            document.addEventListener('mousemove', e => {mx = e.clientX; my = e.clientY; inC = true; lm = performance.now();});
+            document.addEventListener('mouseleave', () => {inC = false;});
+            document.addEventListener('touchmove', e => {mx = e.touches[0].clientX; my = e.touches[0].clientY; inC = true; lm = performance.now();}, {passive: true});
+            document.addEventListener('touchend', () => {inC = false;});
+            requestAnimationFrame(loop);
+        })();
+
+        /* ==================================================================
+        音频频谱 —— 只吃外部音源（Lively 壁纸 / 宿主直接喂 FFT）
+        与 .card-other 解耦：页面里只要有 #spectrum-canvas 就能跑
+        ================================================================== */
+        (function () {
+            const cv = document.getElementById('spectrum-canvas');
+            if (!cv) return;
+            const g = cv.getContext('2d');
+            const host = cv.parentElement || cv;      // 尺寸跟随父容器
+
+            const HUE_MID = 186, HUE_EDGE = 312;      // 中间青 → 两侧品红
+            const BELL = .65;                         // 正态塑形强度
+            const PEAK = .9;                          // 视觉峰值（0.5 很矮，1 满格）
+            const ATK = 100, REL = 50;                // 上升/下落速度
+
+            let W = 0, H = 0, dpr = 1, live = false, raf = 0, last = 0;
+            let N = 0;
+            let cur = null, tgt = null, raw = null, sval = null, tilt = null, hues = null, bell = null;
+            let ref = .15;                            // 整首歌的参考峰值（慢回落）
+            let mode = 'idle';                        // idle | lively
+            let livelyArr = null;
+
+            /* ---------------- 尺寸 / 缓存 ---------------- */
+            function alloc(n) {
+                if (n === N) return;
+                N = n;
+                cur = new Float32Array(N);
+                tgt = new Float32Array(N);
+                raw = new Float32Array(N);
+                sval = new Float32Array(N);
+                tilt = new Float32Array(N);
+                hues = new Float32Array(N);
+                bell = new Float32Array(N);
+                for (let i = 0; i < N; i++) {
+                    const d = Math.abs(i / (N - 1 || 1) - .5) * 2;
+                    hues[i] = HUE_MID + (HUE_EDGE - HUE_MID) * Math.pow(d, 1.5);
+                    tilt[i] = 1 + 2.2 * Math.pow(1 - d, 1.2);   // 中间（高频）补得多
+                    bell[i] = Math.exp(-Math.pow((i / (N - 1 || 1) - .5) / .42, 2));
+                }
+            }
+
+            /* 按每根条自身高度做竖向渐变：底部实、顶端淡 */
+            function barFill(i, hh) {
+                const hue = hues[i];
+                const gr = g.createLinearGradient(0, H - hh, 0, H);
+                gr.addColorStop(0, 'hsla(' + hue + ',100%,78%,.46)');
+                gr.addColorStop(.22, 'hsla(' + hue + ',100%,73%,.78)');
+                gr.addColorStop(1, 'hsla(' + hue + ',100%,61%,.94)');
+                return gr;
+            }
+
+            function measure() {
+                const r = cv.getBoundingClientRect();
+                const w = Math.round(r.width), h = Math.round(r.height);
+                if (w < 8 || h < 8) { live = false; return false; }
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                if (w !== W || h !== H) {
+                    W = w; H = h;
+                    cv.width = Math.round(W * dpr);
+                    cv.height = Math.round(H * dpr);
+                    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+                alloc(Math.max(50, Math.min(144, Math.round(W / 5))));
+                live = true;
+                return true;
+            }
+
+            /* ---------------- 取数据 ---------------- */
+            function levelsFromLively() {
+                const L = livelyArr.length;
+                for (let i = 0; i < N; i++) {
+                    const d = Math.abs(i / (N - 1 || 1) - .5) * 2;
+                    const pos = (1 - d) * (L - 1);            // 中间取高频（数组末尾）
+                    const i0 = Math.floor(pos), i1 = Math.min(L - 1, i0 + 1), fr = pos - i0;
+                    const v = ((livelyArr[i0] || 0) * (1 - fr) + (livelyArr[i1] || 0) * fr) / 255;
+                    raw[i] = Math.pow(v, .8);
+                }
+                return raw;
+            }
+
+            function update(dt) {
+                const src = (mode === 'lively' && livelyArr) ? levelsFromLively() : null;
+
+                if (!src) {
+                    for (let i = 0; i < N; i++) tgt[i] = 0;
+                } else {
+                    // ① 高频补偿（中间那撮能量天然小，不补就是凹的）
+                    let mx = 0;
+                    for (let i = 0; i < N; i++) {
+                        const v = raw[i] * tilt[i];
+                        sval[i] = v;
+                        if (v > mx) mx = v;
+                    }
+
+                    // ② 参考峰值：几秒才回落一次，响的地方高、安静的地方矮
+                    if (mx > .01) ref = Math.max(mx, ref * Math.exp(-dt * .5));
+                    const scale = mx > .01 ? PEAK / Math.max(ref, .05) : 0;
+
+                    // ③ 轻微正态塑形，保留真实起伏
+                    let gv = 0;
+                    for (let i = 0; i < N; i++) gv += sval[i] * scale;
+                    gv = gv / N;
+
+                    for (let i = 0; i < N; i++) {
+                        let v = sval[i] * scale;
+                        v = v * .82 + gv * bell[i] * .18;
+                        if (v > .99) v = .99;
+                        if (v < .015) v = 0;
+                        tgt[i] = v;
+                    }
+                }
+
+                for (let i = 0; i < N; i++) {
+                    const d = tgt[i] - cur[i];
+                    cur[i] += d * (1 - Math.exp(-dt * (d > 0 ? ATK : REL)));
+                }
+            }
+
+            /* ---------------- 绘制 ---------------- */
+            function barPath(x, y, w, h, r) {
+                r = Math.min(r, w / 2, h);
+                g.moveTo(x, y + h);
+                g.lineTo(x, y + r);
+                g.quadraticCurveTo(x, y, x + r, y);
+                g.lineTo(x + w - r, y);
+                g.quadraticCurveTo(x + w, y, x + w, y + r);
+                g.lineTo(x + w, y + h);
+                g.closePath();
+            }
+
+            function drawBars(top, slot, bw, r) {
+                const usable = H - top;
+                for (let i = 0; i < N; i++) {
+                    const hh = Math.max(cur[i] * usable, 1.5);
+                    barPath(i * slot + (slot - bw) / 2, H - hh, bw, hh, r);
+                }
+            }
+
+            function render() {
+                if (!live) return;
+                g.clearRect(0, 0, W, H);
+                g.save();
+                if (g.roundRect) { g.beginPath(); g.roundRect(0, 0, W, H, 8); g.clip(); }
+
+                let sum = 0;
+                for (let i = 0; i < N; i++) sum += cur[i];
+                const avg = N ? sum / N : 0;
+
+                const top = H * .02;
+                const slot = W / N, bw = Math.max(1.8, slot * .68), r = bw * .42;
+
+                g.save();
+                g.shadowColor = 'rgba(180,240,255,.9)';
+                g.shadowBlur = 8 + avg * 14;
+                g.fillStyle = 'rgba(190,242,255,.05)';
+                g.beginPath(); drawBars(top, slot, bw, r); g.fill();
+                g.restore();
+
+                for (let i = 0; i < N; i++) {
+                    const hh = Math.max(cur[i] * (H - top), 1.5);
+                    g.beginPath();
+                    barPath(i * slot + (slot - bw) / 2, H - hh, bw, hh, r);
+                    g.fillStyle = barFill(i, hh);
+                    g.fill();
+                }
+                g.restore();
+            }
+
+            function loop(ts) {
+                if (!live) { raf = 0; return; }
+                raf = requestAnimationFrame(loop);
+                const now = ts / 1000;
+                if (!last) { last = now; return; }
+                let dt = now - last; last = now;
+                if (dt > .1) dt = .1;
+                update(dt); render();
+            }
+
+            function kick() {
+                if (measure() && !raf) { last = 0; raf = requestAnimationFrame(loop); }
+            }
+
+            /* ---------------- 唯一音源入口：Lively 壁纸 ---------------- */
+            window.livelyAudioListener = function (arr) {
+                if (!arr || !arr.length) return;
+                livelyArr = arr;
+                if (mode !== 'lively') { mode = 'lively'; cv.dataset.spectrum = 'lively'; }
+            };
+
+            if (window.ResizeObserver) new ResizeObserver(kick).observe(host);
+            else window.addEventListener('resize', kick);
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+                else kick();
+            });
+
+            kick();
+        })();
     </script>
+    <script src="CountDownTime.js"></script>
 </body>
 
 </html>
